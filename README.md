@@ -13,7 +13,6 @@ Every notebook follows the same contract:
 - **No look-ahead** — signals, weights and model fits use only information available at decision time; train/test separations are explicit.
 - **Honest statistics** — known pitfalls are addressed in the text where they arise: multiple testing when scanning lags or pairs, estimated-parameter bias in goodness-of-fit tests, overlapping-window dependence in horizon analyses, and estimation error in optimized portfolios.
 - **Stated limitations** — each notebook closes with a conclusions section that separates what the evidence supports from what it does not (costs, slippage, sample size, survivorship).
-- **One visual identity** — a shared, colorblind-validated palette and a common Matplotlib style are defined in an identical style cell across all notebooks; gain/loss semantics use reserved status colors, series colors follow fixed categorical order, and dual axes are avoided.
 
 ---
 
@@ -70,7 +69,7 @@ Long-form walkthroughs of several of these notebooks are on [Medium](https://med
 
 ## Author
 
-**Hugo Santos** — Senior Data Scientist working on ML and causal inference for marketing and finance (MMM, uplift attribution, time-series forecasting). Building [Aureum](https://github.com/hmssantos), an ML-driven portfolio intelligence platform.
+**Hugo Santos** — Senior Data Scientist working on ML and causal inference for marketing and finance. Building [Aureum](https://aureuminvest.com), an ML-driven portfolio intelligence platform.
 
 [LinkedIn](https://www.linkedin.com/in/hugo-santos-b3449016a) · [GitHub](https://github.com/hmssantos)
 
