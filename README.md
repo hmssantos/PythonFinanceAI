@@ -1,56 +1,48 @@
 # PythonFinanceAI
 
-**Reproducible experiments in machine learning and quantitative finance** — factor modeling, portfolio optimization, time-series econometrics, and systematic trading strategies, implemented in Python with real market data.
+Reproducible experiments in machine learning and quantitative finance: factor models, portfolio optimization, time-series econometrics and systematic trading strategies, built in Python on real market data.
 
-Every notebook is standalone and runs end to end: data is pulled live via `yfinance` (no API keys required), methods are implemented explicitly rather than hidden behind wrappers, and results are visualized and discussed inline. All notebooks ship fully executed, so results and charts are readable directly on GitHub.
+Each notebook runs end to end on public data, shows its method step by step in the code, and is committed already executed, so the results and charts can be read here without running anything.
 
-## Methodological standards
+## Start here
 
-Every notebook follows the same contract:
+- **[Alpha research and factor modeling](04_AlphaResearch_FactorModeling.ipynb)**: the full research pipeline, from a PCA risk model fit on the return panel to alpha factors and a portfolio optimized under risk-model constraints with `cvxpy`, validated walk-forward.
+- **[Cointegration across asset pairs](10_Cointegration_Multiple_Asset_Pairs.ipynb)**: a screen for cointegrated pairs with Engle-Granger tests, with the surviving spreads traded out of sample as a small portfolio, after transaction costs and taxes.
+- **[Portfolio optimization, theory vs. reality](05_PortfolioOptimization_Theory_Reality.ipynb)**: mean-variance weights re-estimated on a rolling basis and compared with what they promised in sample, to make estimation error visible.
+- **[Long BTC, short IBOV](13_LongBTC_ShortIBOV_StrategyAnalysis.ipynb)**: a relative-value position over 12 to 60 month horizons, net of carry costs and Brazilian taxes, with standard errors that account for overlapping windows.
 
-- **Stated objective and approach** — a header explains what is being tested, how, and why it matters, before any code runs.
-- **Documented methodology** — estimators, objective functions and test statistics are written out (with equations where it helps), including annualization conventions and the exact meaning of each reported metric.
-- **No look-ahead** — signals, weights and model fits use only information available at decision time; train/test separations are explicit.
-- **Honest statistics** — known pitfalls are addressed in the text where they arise: multiple testing when scanning lags or pairs, estimated-parameter bias in goodness-of-fit tests, overlapping-window dependence in horizon analyses, and estimation error in optimized portfolios.
-- **Stated limitations** — each notebook closes with a conclusions section that separates what the evidence supports from what it does not (costs, slippage, sample size, survivorship).
+## All notebooks
 
----
+### Portfolio construction and factor models
+- [Smart beta and portfolio optimization](03_SmartBeta_PortfolioOptimization.ipynb): alternative weighting schemes against standard benchmarks, and a convex program that trades portfolio variance against distance to the benchmark, rebalanced over time
+- [Alpha research and factor modeling](04_AlphaResearch_FactorModeling.ipynb): PCA risk model, alpha factors and constrained portfolio optimization
+- [Portfolio optimization, theory vs. reality](05_PortfolioOptimization_Theory_Reality.ipynb): mean-variance optimization confronted with estimation error
 
-## Highlights
+### Statistical arbitrage and relative value
+- [Pair trading](09_Profiting_Pair_Trading.ipynb): cointegration test, hedge ratio and spread thresholds, traded out of sample
+- [Cointegration across asset pairs](10_Cointegration_Multiple_Asset_Pairs.ipynb): a systematic pair screen traded as a small portfolio with frictions
+- [Long BTC, short IBOV](13_LongBTC_ShortIBOV_StrategyAnalysis.ipynb): relative value across holding horizons, net of carry and taxes
 
-| Notebook | What it demonstrates |
-|---|---|
-| [04 — Alpha Research & Factor Modeling](04_AlphaResearch_FactorModeling.ipynb) | End-to-end factor research pipeline: return decomposition, factor construction, PCA-based risk models with scikit-learn, and portfolio construction via convex optimization (`cvxpy`). The deepest notebook in the repo. |
-| [03 — Smart Beta & Portfolio Optimization](03_SmartBeta_PortfolioOptimization.ipynb) | Smart-beta weighting schemes vs. cap-weighted benchmarks, with tracking-error control formulated and solved as a convex program. |
-| [10 — Cointegration Across Multiple Asset Pairs](10_Cointegration_Multiple_Asset_Pairs.ipynb) | Systematic scan for cointegrated pairs (Engle-Granger), spread construction, and stationarity diagnostics with `statsmodels`. |
-| [05 — Portfolio Optimization: Theory vs. Reality](05_PortfolioOptimization_Theory_Reality.ipynb) | Mean-variance optimization confronted with estimation error and out-of-sample behavior — where Markowitz breaks in practice and why. |
+### Rule-based strategies
+- [Momentum](01_MomentumStrategy_StockAnalysis.ipynb): a momentum signal on single stocks and its risk-adjusted performance
+- [Breakout](02_BreakoutStrategy_StockAnalysis.ipynb): rolling high/low breakouts, with formal tests on the distribution of signal returns
+- [Support and resistance detection](11_AutomatedDetection_Support_Resistance.ipynb): levels found algorithmically from local price extrema
+- [Support and resistance trading on B3](12_Supercharge_AssetRebalancing.ipynb): trades on ten Brazilian stocks triggered by those levels, with a stop-loss and capital-gains tax
 
-## Full index
+### Time-series econometrics
+- [Autocorrelation](06_AutocorrelationExplained.ipynb): autocorrelation analysis of a single asset
+- [Cross-correlation](07_CrossCorrelation_TechStocks.ipynb): lead-lag relationships between tech stocks
+- [Ljung-Box test](08_Ljung_Box_Q_Test.ipynb): testing for serial dependence
 
-**Systematic strategies & backtesting**
-- `01` Momentum strategy on single stocks — signal construction and evaluation
-- `02` Breakout strategy — rule-based entries/exits with technical indicators
-- `09` Pair trading — spread mean-reversion, entry/exit thresholds, P&L analysis
-- `11` Automated detection of support and resistance levels
-- `13` Long BTC / Short IBOV — cross-asset relative-value strategy analysis
+## How the notebooks are built
 
-**Portfolio construction & factor models**
-- `03` Smart beta and portfolio optimization (cvxpy)
-- `04` Alpha research and factor modeling (scikit-learn + cvxpy)
-- `05` Portfolio optimization: theory vs. reality
-- `12` Asset rebalancing — turnover, drift, and rebalancing policies
+- The question and the approach come first, before any code.
+- Estimators, objective functions and test statistics are written out, including annualization conventions and the meaning of each metric.
+- Signals, weights and fitted models use only information available at decision time, and train and test periods are explicit.
+- Statistical pitfalls are handled where they come up: multiple testing when scanning lags or pairs, overlapping windows in horizon studies, estimation error in optimized portfolios.
+- Each notebook ends by separating what the evidence supports from what it does not, such as costs, sample size and survivorship.
 
-**Time-series econometrics**
-- `06` Autocorrelation of financial returns, explained
-- `07` Cross-correlation between tech stocks
-- `08` Ljung-Box Q-test for serial dependence
-- `10` Cointegration across multiple asset pairs
-
-## Stack
-
-Python · pandas · NumPy · SciPy · statsmodels · scikit-learn · cvxpy · yfinance · Matplotlib / Plotly / Seaborn
-
-## Getting started
+## Running the notebooks
 
 ```bash
 git clone https://github.com/hmssantos/PythonFinanceAI.git
@@ -59,20 +51,22 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open any notebook and run all cells — market data is fetched automatically at runtime (notebook 10 downloads its B3 ticker universe from the public [brapi](https://brapi.dev) API when the local CSV is absent). Results will vary slightly with the data window; that is by design, not a bug.
+Market data is downloaded when a notebook runs, and the committed outputs show the last run. The cointegration screen also fetches its list of B3 tickers from the public [brapi](https://brapi.dev) API when the local file is missing. The requirements pin `pandas` 2.x and `yfinance` 1.0 or later.
 
-Requirements are pinned where it matters: `pandas` 2.x (several idioms used here changed in pandas 3) and `yfinance` ≥ 1.0 (the notebooks use its current API: `auto_adjust`, `multi_level_index`, explicit `period`).
+## Stack
 
-## Companion articles
+Python · pandas · NumPy · SciPy · statsmodels · scikit-learn · cvxpy · yfinance · Matplotlib · Plotly · Seaborn
 
-Long-form walkthroughs of several of these notebooks are on [Medium](https://medium.com/@hugomichaelisss).
+## Articles
+
+Longer walkthroughs of several notebooks are on [Medium](https://medium.com/@hugomichaelisss).
 
 ## Author
 
-**Hugo Santos** — Senior Data Scientist working on ML and causal inference for marketing and finance. Building [Aureum](https://aureuminvest.com), an ML-driven portfolio intelligence platform.
+Hugo Santos, Lead Analytics Engineer at WPP Media, working on causal inference and machine learning for marketing measurement.
 
 [LinkedIn](https://www.linkedin.com/in/hugo-santos-b3449016a) · [GitHub](https://github.com/hmssantos)
 
 ## Disclaimer
 
-This repository is for research and educational purposes only. Nothing here is investment advice.
+For research and education only. Nothing in this repository is investment advice.
